@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>US Army 1980s Orbat Browser</title>
+<style>
+:root{--bg:#e9e6da;--panel:#f6f4ec;--ink:#1f2a1c;--mut:#5d6652;--line:#b9b49f;--acc:#3e5a2a;--tag:#d9d4bf;--hl:#8a3b1e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c14;--panel:#1f261b;--ink:#e4e7d8;--mut:#9aa38a;--line:#3a4533;--acc:#9cc27a;--tag:#2c3626;--hl:#e59a6e;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:17px;margin:0 6px 10px;line-height:1.25}
+nav h2{font-size:13px;color:var(--mut);margin:14px 6px 4px;font-weight:600}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:6px 8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+nav button:hover{background:var(--tag)}nav button[aria-current=true]{border-left-color:var(--acc);background:var(--tag);font-weight:700}
+nav button:focus-visible,summary:focus-visible{outline:2px solid var(--hl);outline-offset:1px}
+main{padding:22px 26px;max-width:860px;min-width:0}
+main h2{font-size:26px;margin:0}main .sub{color:var(--mut);margin:2px 0 14px}
+.note{background:var(--panel);border-left:3px solid var(--hl);padding:8px 12px;margin:8px 0;font-size:14px}
+h3{font-size:15px;color:var(--acc);margin:18px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
+details{margin:0}summary{cursor:pointer;padding:4px 0;list-style:none;display:flex;gap:8px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .n{min-width:3.4em;font-weight:700;color:var(--acc)}
+.c{font:11px/1.6 ui-monospace,Menlo,monospace;background:var(--tag);padding:0 5px;border-radius:3px;color:var(--mut);white-space:nowrap}
+details>.kids{margin-left:14px;padding-left:12px;border-left:1px dashed var(--line)}
+details[open]>summary .nm{text-decoration:underline}
+.leaf{padding:3px 0 3px 0;display:flex;gap:8px;align-items:baseline}.leaf .n{min-width:3.4em;font-weight:700;color:var(--acc)}
+.txt{font-size:13.5px;color:var(--mut);margin:2px 0 6px}
+.hint{font-size:13px;color:var(--mut)}
+@media(max-width:700px){body{display:block}nav{position:static;height:auto;max-height:42vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}
+</style></head><body>
+<nav id="nav" aria-label="Formations"></nav>
+<main id="main" tabindex="-1"></main>
+<script>
+// D: code -> [title, children ["n|name|code"], note]
+const D={
+BG03:["Heavy Brigade HQ",["1|Commander","1|M577 command vehicle"],"Brigades are just HQs. Battalions are attached as the tactical situation needs. A 4th (Aviation) Bde was added by Division 86."],
+BG13:["Tank Battalion",["1|Command tank","3-4|Tank Company|ME01","1|Mechanized Reconnaissance Platoon|ME03","2-3|M30 107mm mortar + M106 carrier","1-3|M48/M60 AVLB","2|Redeye/Stinger SAM teams (withdrawn mid-80s)","2|Ground surveillance radar + MUTTs"],"3 companies early 1980s; 4 companies 1983-86 (tank cos shrink to 1+6 Abrams). Command tank M60A1, upgradeable to M60A3, M1 (1982), IPM1 (1984), M1A1 (1987); some REFORGER units used M48A5/A6."],
+BG14:["Mechanized Infantry Battalion",["1|Commander in M113 (M2 Bradley from 1984)","3-4|Mechanized Infantry Company|ME02","≤1|Mechanized Antitank Company|ME04","1|Mechanized Reconnaissance Platoon|ME03","2|M30 107mm mortar + M106 carrier","1|M48 AVLB","6|M220 ITOW team + M901 ITV (deleted once AT Co forms)","2|Redeye/Stinger SAM teams (withdrawn mid-80s)","2|Ground surveillance radar + MUTTs"],"Pre-Division 86: 3 companies. After: 4 companies + 1 AT company. Some Reserve/NG units kept M150 TOW carriers."],
+BG16:["Divisional Armored Cavalry Squadron",["1|Commander in M113 (M3 Bradley mid-80s+)","3|Armored Cavalry Troop (old org)|ME05","2|Armored Cavalry Troop (Bradley org)|ME08","1|SP Field Artillery Battery ('Troop')|FSE02","4|AH-1S Cobra","5|OH-58 Kiowa","2|UH-1 + 4 infantry scouts","1|M113 + GSR"],"Div 86 + Bradley switched 3 troops to 2. 1st Armored, 4th, 5th and 8th Inf kept the old organisation into the 1990s. The airmobile recon platoon was deleted."],
+BG12:["Armored Cavalry Regiment",["1|Commander in M113 (M3 Bradley mid-80s+)","1|Up to 1 M1 Abrams (HQ tank, Bradley era)","3|Armored Cavalry Squadron|BG15","1|Combat Engineer Company|ME16","1|Air Defence Battery (Vulcan)|ME17","12|AH-1S Cobra","12|OH-58 Kiowa","9|UH-1D/H (UH-60 mid-80s)"],"Three squadrons each of 3 cav troops + 1 tank troop + 1 SP artillery battery (old org). With the M3, ACR troops moved to ME07: 1 cmd + 4 Abrams + 6 M3 + 6 scouts."],
+BG15:["Armored Cavalry Squadron",["1|Commander in M113/M3","3|Armored Cavalry Troop|ME05","1|Armored Cavalry Tank Troop|ME06","1|SP Field Artillery Battery|FSE02"],"With Bradleys, ACR troops use ME07 instead of ME05."],
+BG17:["Parachute Infantry Battalion",["1|Commander + MUTT/HMMWV","3|Airborne Infantry Company|ME09","1|Light Reconnaissance Platoon|ME11","1|M30 107mm mortar","3|M220 ITOW team (TOW 2 late 80s)","1|Ground surveillance radar"],"A single Parachute Bn (3-325th) was stationed in Italy as a QRF."],
+BG18:["Air Assault Infantry Battalion",["1|Commander + MUTT/HMMWV","3|Airborne Infantry Company (no 81mm mortar)|ME09","1|Light Reconnaissance Platoon|ME11","6|M29 81mm mortar (M252 from 1987)","3|M220 ITOW team","2|Ground surveillance radar","2|Stinger SAM team"],""],
+BG19:["Airborne Armored Battalion",["1|M551 Sheridan command tank","3|Airborne Tank Company|ME10","1|Light Reconnaissance Platoon|ME11","2-3|M30 107mm mortar + M106 carrier","2|Redeye/Stinger SAM teams"],"The Sheridan was retired by 1981 everywhere except 82nd Airborne."],
+BG20:["Cavalry Squadron (Airborne)",["1|Commander + MUTT","1|Cavalry Troop (Light)|ME15","3|M220 ITOW team + MUTTs","6|AH-1S Cobra","9|OH-58 Kiowa","8|Scout teams (no Dragon)","4|UH-1D/H"],""],
+BG22:["Cavalry Squadron (Light)",["1|Commander + MUTT","2|Cavalry Troop (Light)|ME15","3|M220 TOW team + MUTTs","4|AH-1S Cobra","6|OH-58 Kiowa"],"9th Inf Div adds to HQ: 3 scout teams, 3 all-terrain motorcycles, 1 HMMWV with GSR."],
+BG21:["Light Infantry Battalion",["1|Commander + HMMWV","3|Light Infantry Company|ME12","1|Light Antitank Company|ME13","1|Light Reconnaissance Platoon|ME11","2|M29 81mm mortar + HMMWVs (M252 from 1987)"],""],
+BG07:["Airborne Brigade",["1|Commander + M151 MUTT","3|Parachute Infantry Battalion|BG17","1|Airborne Antitank Company|ME14","1|Light Field Artillery Battalion|FSE03","2|OH-58 Kiowa"],"Also designated regiments (325th, 504th, 505th)."],
+BG08:["Air Assault Brigade",["1|Commander + M151 MUTT","3|Air Assault Infantry Battalion|BG18","1|Light Field Artillery Battalion|FSE03","2|OH-58 Kiowa"],"Also designated regiments (187th, 327th, 507th)."],
+BG09:["Light Infantry Brigade",["1|Commander + HMMWV","3|Light Infantry Battalion|BG21","1|Light Field Artillery Battalion|FSE03"],"The source page lists the battalion as BG CWUS-17, which looks like a typo for CWUS-21."],
+BG26:["Mixed Infantry Battalion (Berlin)",["1|Commander + MUTT","3-4|Light Infantry Company|ME12","≤1|Mechanized Antitank Company|ME04","1|Light Reconnaissance Platoon|ME11","2|107mm mortar + M106","4|M29 81mm mortar + M125","5|M113 APC (pooled)","6|ITOW + M901 (deleted once AT Co forms)","2|Redeye/Stinger teams"],"Mid-1980s: 3 companies became 4 + an AT company."],
+BG29:["Combined Arms / Aviation Brigade HQ",["1|Commander","1|M998 HMMWV"],"Wartime: brigade groups are built from the division’s battalions."],
+BG30:["Combined Arms Bn (Heavy)",["1|Commander + HMMWV","2|Motorised Antitank Company|ME31","1|Motorised Infantry Company|ME32","1|Motorised Combat Support Company|ME33","1|Light Reconnaissance Platoon|ME11"],""],
+BG31:["Combined Arms Bn (Light)",["1|Commander + HMMWV","1|Motorised Antitank Company|ME31","2|Motorised Infantry Company|ME32","1|Motorised Combat Support Company|ME33","1|Light Reconnaissance Platoon|ME11"],""],
+BG32:["Light Attack Battalion",["1|Commander + HMMWV","3|Light Attack Company|ME34","1|Motorised Combat Support Company|ME33","1|Light Reconnaissance Platoon|ME11"],""],
+ME01:["Tank Company",["1|Command tank","7|Tanks (Abrams era: 1 cmd + 6)"],"Berlin Bde company has +2 tanks. Can be fielded as 3 platoons of 2 tanks."],
+ME02:["Mechanized Infantry Company",["1|Commander","3|M47 Dragon team","9|Infantry (3 with Dragon)","7|M113 (M2 Bradley from 1984)","1|M29 81mm mortar + M125 (deleted mid-80s)","1|M220 ITOW + M901 (deleted if Bradley)"],"M136 84mm LAW may replace M72 from 1988."],
+ME03:["Mechanized Scout Platoon",["1|Commander","2|M113 (or 3 M3 Bradley CFV)","3|Scout team (1 with Dragon)"],""],
+ME04:["Mechanized Antitank Company",["1|Commander + M113","6|M220 ITOW team + M901 ITV"],"Can be 3 platoons of 2 vehicles."],
+ME05:["Armored Cavalry Troop (old org)",["1|Commander + M113","6|Tanks (Sheridan, later M60/M1 in ACRs)","3|M113","6|Scout team (3 with Dragon)","3|M220 ITOW + M901","1|M30 107mm mortar + M106","1|ITOW + M901"],"Sheridan gone by 1981; M60A1/A3 replace it."],
+ME06:["Armored Cavalry Tank Troop",["1|Command tank","7|Tanks"],"Abrams troops: 1 + 6. 11th ACR got M1 in 1983, 2nd ACR in 1984."],
+ME08:["Armored Cavalry Troop (Div Cav Sqn, Bradley org)",["1|Commander + M3","9|M3 Bradley CFV","9|Scout team (3 with Dragon)","1|M30 107mm mortar + M106"],"Only for divisions that received the M3."],
+ME09:["Airborne Infantry Company",["1|Commander","9|Infantry (3 with Dragon)","1|M29 81mm mortar + MUTT","1|M220 ITOW + MUTT"],"Mid-80s lightening: 81mm, TOW and MUTTs replaced by 3 M60E3 GPMG + 1 M224 60mm."],
+ME10:["Airborne Tank Company",["1|M551 Sheridan command","6|M551 Sheridan"],""],
+ME11:["Light Reconnaissance Platoon",["1|Commander","3|Scout team (with Dragon)","4|MUTT/HMMWV with MG"],""],
+ME12:["Light Infantry Company",["1|Commander","9|Infantry (6 with Dragon)","3|M60E3 GPMG","1|M224 60mm mortar"],""],
+ME13:["Light Antitank Company",["1|Commander","6|M220 TOW 2 team","7|HMMWV"],""],
+ME14:["Airborne Antitank Company",["1|Commander","9|M220 ITOW team","10|MUTT/HMMWV"],""],
+ME15:["Cavalry Troop (Light)",["1|Commander","9|Scout team (3 with Dragon)","10|MUTT/HMMWV with MG"],"9th Inf Div adds 1 M30 107mm mortar + HMMWV."],
+ME16:["Combat Engineer Company",["1|Commander","9|Combat Engineers (3 Dragon)","4|M113","1|AVLB","1|M728 CEV"],"Division also has a bridging company (not modelled)."],
+ME17:["Air Defence Battery (Vulcan)",["1|M113","3|M163 Vulcan 20mm"],"Mid-80s: absorbs battalion SAMs (+6 Redeye/Stinger teams on MUTT/HMMWV). Optional M247 Sgt York what-if."],
+ME18:["Air Defence Battery (Chaparral)",["1|M113","3|M48 Chaparral"],"Same mid-80s SAM addition as Vulcan battery."],
+ME19:["Combat Engineer Company (Light)",["1|Commander","9|Combat Engineers (3 Dragon)"],""],
+ME20:["Air Defence Battery (Light)",["1|Commander + MUTT","3|M167 Towed Vulcan + M561 Gama Goat"],"Mid-80s: +6 Redeye/Stinger teams."],
+ME31:["Motorised Antitank Company",["1|Commander","9|TOW 2 team","4|Mk 19 grenade launcher","16|M996 HMMWV"],""],
+ME32:["Motorised Infantry Company",["1|Commander","9|Infantry (6 with Dragon)","10|Mk 19 grenade launcher","10|M996 HMMWV"],""],
+ME33:["Motorised Combat Support Company",["1|Commander + HMMWV","3|107mm mortar","2|TOW 2 team","5|HMMWV"],""],
+ME34:["Light Attack Company",["1|Commander","3|TOW 2 team","10|Mk 19 grenade launcher","14|M996 HMMWV"],""],
+FSE01:["SP Field Artillery Battalion",["3|SP Field Artillery Battery|FSE02"],""],
+FSE02:["SP Field Artillery Battery",["3|M109A3 155mm SP","3|Forward Observer","3|M113 (M981 FIST-V from 1987)"],""],
+FSE03:["Light Field Artillery Battalion",["3|Battery: 3 M101 105mm + 3 FO + 3 MUTT/HMMWV"],""],
+FSE05:["Field Artillery Battalion",["3|Battery: 3 M198 155mm + 3 FO + 3 MUTT/HMMWV"],""],
+FSE07:["SP Heavy Artillery Battalion",["3|Battery: 3 M110A2 203mm SP"],"Mid-80s: all heavy battalions moved to Corps Artillery Bdes. Replace with 1 MLRS battery (3 MLRS, 3 FO, 3 M113)."],
+FSE10:["MLRS Battery",["3|MLRS","3|Forward Observer","3|M113"],""]};
+
+const hv=['Brigade HQs'],bn='Maneuver battalions',en='Engineers & air defence',ar='Artillery',av='Aviation',rc='Reconnaissance';
+const A=(b,m)=>[
+['Brigade HQs',3,'Heavy Brigade HQ','BG03'],['Brigade HQs','≤1','Aviation Brigade HQ (Div 86)','BG03'],
+[bn,b,'Armored Battalion','BG13'],[bn,m,'Mechanized Infantry Battalion','BG14'],
+[rc,1,'Divisional Armored Cavalry Squadron','BG16'],
+[en,4,'Combat Engineer Company','ME16'],[en,3,'Air Defence Battery (Vulcan)','ME17'],[en,3,'Air Defence Battery (Chaparral)','ME18'],
+[ar,3,'SP Field Artillery Battalion','FSE01'],[ar,1,'SP Heavy Artillery Bn (MLRS battery mid-80s)','FSE07'],
+[av,20,'AH-1S Cobra','CWUS-61'],[av,18,'OH-58 Kiowa','CWUS-57'],[av,10,'UH-1D/H Iroquois','CWUS-59']];
+const T={
+AD:A('6','5 (4 after Div 86)'),
+ID:A('4 (5 after Div 86)','6 (5 after Div 86)'),
+ABN:[['Brigades',3,'Airborne Brigade','BG07'],[bn,1,'Airborne Armored Battalion','BG19'],[rc,1,'Cavalry Squadron (Airborne)','BG20'],[en,4,'Combat Engineer Company (Light)','ME19'],[en,3,'Air Defence Battery (Light)','ME20'],[av,9,'AH-1S Cobra','CWUS-61'],[av,15,'OH-58 Kiowa','CWUS-57'],[av,15,'UH-1D/H Iroquois','CWUS-59']],
+AAS:[['Brigades',3,'Air Assault Brigade','BG08'],[en,4,'Combat Engineer Company (Light)','ME19'],[en,3,'Air Defence Battery (Light)','ME20'],[av,42,'AH-1S Cobra (30 mid-80s)','CWUS-61'],[av,29,'OH-58 Kiowa (42 mid-80s)','CWUS-57'],[av,39,'UH-1D/H (60 UH-60 mid-80s)','CWUS-59'],[av,24,'CH-47 Chinook (12 mid-80s)','CWUS-67']],
+LID:[['Brigades',3,'Light Infantry Brigade','BG09'],[rc,1,'Cavalry Squadron (Light)','BG22'],[en,4,'Combat Engineer Company (Light)','ME19'],[en,3,'Air Defence Battery (Light)','ME20'],[ar,1,'Field Artillery Battery','FSE05'],[av,10,'AH-1S Cobra','CWUS-61'],[av,6,'OH-58 Kiowa','CWUS-57'],[av,15,'UH-1D/H Iroquois','CWUS-59']],
+MOT:[['Brigade HQs',3,'Combined Arms Brigade HQ','BG29'],['Brigade HQs',1,'Aviation Brigade HQ','BG29'],[bn,5,'Combined Arms Battalion (Heavy)','BG30'],[bn,2,'Combined Arms Battalion (Light)','BG31'],[bn,2,'Light Attack Battalion','BG32'],[rc,1,'Cavalry Squadron (Light)','BG22'],[en,4,'Combat Engineer Company (Light)','ME19'],[en,4,'Air Defence Battery (Vulcan)','ME17'],[en,2,'Air Defence Battery (Chaparral)','ME18'],[ar,3,'Field Artillery Battalion','FSE05'],[ar,1,'Light Field Artillery Battalion','FSE03'],[ar,1,'MLRS Battery','FSE10'],[av,10,'AH-1S Enhanced Cobra','CWUS-62'],[av,9,'OH-58 Kiowa','CWUS-57'],[av,3,'UH-1D/H Iroquois','CWUS-59'],[av,8,'UH-60A Blackhawk','CWUS-60']],
+BER:[[bn,3,'Mixed Infantry Battalion','BG26'],['Attachments',1,'Tank Company (4 platoons; M60A3, M1 in 1989)','ME01'],[en,1,'Combat Engineer Company','ME16'],[en,1,'Air Defence Battery (Vulcan)','ME17'],[ar,1,'SP Field Artillery Battery','FSE02']],
+PIR:[[bn,'1','Parachute Infantry Battalion (3-325th)','BG17']],
+ACR:[['Regiment',3,'Armored Cavalry Squadron','BG15'],['Regiment',1,'Combat Engineer Company','ME16'],['Regiment',1,'Air Defence Battery (Vulcan)','ME17'],[av,12,'AH-1S Cobra','CWUS-61'],[av,12,'OH-58 Kiowa','CWUS-57'],[av,9,'UH-1D/H Iroquois','CWUS-59']]};
+
+const cavN='Cavalry squadron kept the old M113 organisation (3 troops of ME05) into the 1990s.';
+const F=[
+['US V Corps (CENTAG)',[
+['3rd Armored Division','AD','Forward-deployed in West Germany.'],
+['8th Infantry Division (Mech)','ID','Forward-deployed in West Germany. '+cavN],
+['11th Armored Cavalry Regiment','ACR','Forward-deployed; responsible for the Fulda Gap area.']]],
+['US VII Corps (CENTAG)',[
+['1st Armored Division','AD','Forward-deployed in West Germany. '+cavN],
+['3rd Infantry Division (Mech)','ID','Forward-deployed in West Germany.'],
+['2nd Armored Cavalry Regiment','ACR','Forward-deployed.'],
+['3rd Bde, 1st Infantry Division (Mech)','ID','Permanently forward-deployed element of 1st ID (see 1st ID entry). Only one brigade’s worth of the division is in Germany.']]],
+['US III Corps (USA, REFORGER)',[
+['2nd Armored Division','AD','REFORGER to NORTHAG. One brigade pre-positioned in Germany.'],
+['1st Cavalry Division','AD','REFORGER to NORTHAG. Simply an armored division with a historical title.'],
+['1st Infantry Division (Mech)','ID','REFORGER to VII Corps. 3rd Brigade pre-positioned in Germany.'],
+['4th Infantry Division (Mech)','ID','REFORGER to V Corps. '+cavN],
+['5th Infantry Division (Mech)','ID','REFORGER to NORTHAG. '+cavN],
+['3rd Armored Cavalry Regiment','ACR','REFORGER to NORTHAG; equipment pre-positioned in Germany.']]],
+['US XVIII Airborne Corps (USA)',[
+['82nd Airborne Division','ABN','Not a REFORGER division. Battalion group deployable in 24 hours, a brigade in 3 days, the division in 10. Sheridan stayed in service here after 1981.'],
+['101st Airborne Division (Air Assault)','AAS','A brigade takes 10 days to deploy; the whole division within 30. Airborne Infantry Companies (ME09) have no 81mm mortar.'],
+['10th (Mountain) Light Infantry Division','LID','Added 1986. Contingency role: reinforce AMF(L) on NATO’s Northern Flank (Norway most likely). Deployable within 10 days. Cobras become Enhanced from the mid-80s.'],
+['24th Infantry Division (Mech)','ID','REFORGER formation. National Guard brigades are folded in on mobilisation (e.g. 48th Mech Bde GA becomes its 3rd Bde).']]],
+['Other formations',[
+['9th Infantry Division (Motorized)','MOT','Part of US I Corps. Late-1980s role: reinforce LandJut. 1987: one brigade swaps to a National Guard Heavy brigade (replace 3 Heavy CABs with 2 Armored + 2 Mech Bns + 1 Armd Cav Troop). 1988: +1 Armored Bn (M60A3). 1987: one FA Bn becomes SP (FSE01).'],
+['199th Infantry Brigade (Berlin)','BER','Garrison of the US Sector. HQ: Commander + M577. Treaty-limited to one tank company, bent to 4 platoons. Mid-80s: AT company added, light companies go 3 to 4.'],
+['3-325th Parachute Infantry Battalion','PIR','Stationed in Italy as a quick-reaction force; part of the ACE Mobile Force (Land) Southern Option.']]]];
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function node(n,name,code){
+ const d=D[code];
+ const lead=`<span class="n">x${esc(n)}</span><span class="nm">${esc(name)}</span>${code?`<span class="c">${code.replace(/^(BG|ME|FSE)/,'$1 CWUS-')}</span>`:''}`;
+ if(!d)return `<div class="leaf">${lead}</div>`;
+ const el=document.createElement('details');el.dataset.code=code;
+ el.innerHTML=`<summary>${lead}</summary><div class="kids"></div>`;
+ el.addEventListener('toggle',()=>{const k=el.querySelector('.kids');if(el.open&&!k.children.length)fill(k,code)});
+ return el;
+}
+function fill(k,code){
+ const d=D[code];
+ if(d[2]){const t=document.createElement('div');t.className='txt';t.textContent=d[2];k.append(t)}
+ d[1].forEach(s=>{const [n,name,c]=s.split('|');k.append(...[row(n||'1',name,c)])});
+}
+function row(n,name,code){const x=node(n,name,code);if(typeof x==='string'){const w=document.createElement('div');w.innerHTML=x;return w.firstChild}return x}
+function show(i,j){
+ const [grp,list]=F[i],[name,tpl,note]=list[j];
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.k==i+'-'+j));
+ const m=$('#main');m.innerHTML=`<h2>${esc(name)}</h2><div class="sub">${esc(grp)}</div><div class="note">${esc(note)}</div><p class="hint">Click any unit to open its sub-units. Codes match the source document’s card IDs.</p>`;
+ let cur='';
+ T[tpl].forEach(([sec,n,nm,code])=>{
+  if(sec!==cur){cur=sec;const h=document.createElement('h3');h.textContent=sec;m.append(h)}
+  m.append(row(n,nm,code));
+ });
+ history.replaceState(null,'','#u'+i+'-'+j);window.scrollTo(0,0);
+}
+const nav=$('#nav');nav.innerHTML='<h1>US Army 1980s orbat</h1>';
+F.forEach(([g,l],i)=>{const h=document.createElement('h2');h.textContent=g;nav.append(h);
+ l.forEach(([n],j)=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=i+'-'+j;b.onclick=()=>show(i,j);nav.append(b)})});
+const m=(location.hash.match(/^#u(\d+)-(\d+)$/)||[]);
+show(+m[1]||0,+m[2]||0);
+</script></body></html>
