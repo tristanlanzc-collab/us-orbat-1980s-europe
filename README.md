@@ -2,6 +2,8 @@
 
 A single-page, no-dependencies viewer for the US Army's 1980s order of battle in Europe. Pick a division, brigade or regiment and drill down through its battalions and companies, with era-specific notes (Division 86 changes, Bradley fielding, REFORGER roles, and so on).
 
+Live demo: https://tristanlanzc-collab.github.io/us-orbat-1980s-europe/
+
 ## Features
 - Formations grouped by corps (V, VII, III, XVIII Airborne) plus the 9th Motorized Division, Berlin Brigade and 3-325 PIR
 - Expandable tree: formation, battalion, company, equipment
